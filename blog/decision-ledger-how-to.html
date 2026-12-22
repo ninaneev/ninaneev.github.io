@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to set up the Decision Ledger in 10 minutes · Nina Niamh</title>
+  <meta name="description" content="Install the free Decision Ledger, seed it with your last 5 decisions, and ask it the 5 questions that make it pay off every week.">
+  <meta name="theme-color" content="#111114">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%239C83F7%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js" defer></script>
+  <script src="../app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="lights" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../assets/nina-smile.jpg" alt="" width="36" height="36">Nina Niamh</a>
+    <a class="back" href="../index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All links</a>
+  </header>
+  <main id="main" class="page">
+    <article class="post">
+      <header class="post-header">
+        <time datetime="2026-12-22">22 December 2026</time>
+        <h1>How to set up the Decision Ledger in 10 minutes</h1>
+        <p class="lede">Install the free Decision Ledger, seed it with your last 5 decisions, and ask it the 5 questions that make it pay off every week.</p>
+      </header>
+      <div class="post-body">
+        <img src="https://vaknochyqubfawnirqjz.supabase.co/storage/v1/object/public/post-images/posts/242/189-52ab243aae1844c2aab668baa12d954b.gif" alt="Animated card titled Set up your Decision Ledger. Five steps appear. Install the skill and one CLAUDE.md block. Seed your last 5 decisions. Ask why. Ask what was dropped, with the reopen condition. Revisit, the trail stays. Free and open source." width="1080" height="1350" loading="eager">
+        <p>Your AI remembers what you said. It forgets what you said no to.</p>
+<p>That is why it keeps suggesting the idea you ruled out last month, worded a little differently, as if it were new. The Decision Ledger is a free, open source skill that keeps the other half of the memory. Every decision, every option that lost, why it lost, and the condition under which you would look at it again.</p>
+<p>This guide gets you from zero to a working ledger in about 10 minutes.</p>
+<h2>1. Install it</h2>
+<p>You need Claude Code, or a Project in Claude.ai or ChatGPT.</p>
+<p><strong>In Claude Code</strong></p>
+<ol>
+<li>Get the files with the free download at <a href="https://ninaneev.github.io/free.html">ninaneev.github.io/free.html</a> or from the repo at <a href="https://github.com/ninaneev/decision-ledger">github.com/ninaneev/decision-ledger</a>.</li>
+<li>Copy the skill into your skills folder. Run this from the folder where you downloaded it.</li>
+</ol>
+<p>macOS or Linux</p>
+<pre><code class="language-bash">mkdir -p ~/.claude/skills/decision-ledger &amp;&amp; cp skills/decision-ledger/SKILL.md ~/.claude/skills/decision-ledger/
+</code></pre>
+<p>Windows (PowerShell)</p>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Force $HOME\.claude\skills\decision-ledger; Copy-Item skills\decision-ledger\SKILL.md $HOME\.claude\skills\decision-ledger\
+</code></pre>
+<ol start="3">
+<li>Copy the <code>ledger/</code> folder into your project folder.</li>
+<li>Open the <code>CLAUDE.md</code> in your project folder (create an empty one if you have none) and paste the block from <code>setup/CLAUDE-snippet.md</code>.</li>
+</ol>
+<p>Step 4 is the one people skip, and it is the one that makes it work. The block imports your decision index into every session, so the AI sees what you discarded before it suggests anything. An instruction like &quot;check my decisions first&quot; gets skipped when a question looks simple. An import cannot be skipped.</p>
+<p><strong>In Claude.ai or ChatGPT</strong></p>
+<ol>
+<li>Create a Project.</li>
+<li>Upload <code>ledger/DECISIONS.md</code> as project knowledge.</li>
+<li>Paste the instructions from <code>setup/claude-ai-and-chatgpt.md</code>.</li>
+</ol>
+<p>The AI cannot write files there, so when you make a decision it hands you a ready row and a ready record to paste in. Batching them once a week is enough.</p>
+<h2>2. Seed your last 5 decisions</h2>
+<p>An empty ledger protects nothing, so the first thing to do is fill it.</p>
+<p>In Claude Code, open a terminal in your project folder, start Claude there and type</p>
+<pre><code>/decision-ledger seed
+</code></pre>
+<p>In Claude.ai or ChatGPT, paste the seed prompt from <code>setup/claude-ai-and-chatgpt.md</code>.</p>
+<p>It interviews you one question at a time about the last three months. Offer and pricing, customers, marketing channels, tools, and one personal decision. For each one it asks what you chose, why, what else was on the table, why each option lost, and what would make you reconsider.</p>
+<p>A few things make the seed worth it.</p>
+<ul>
+<li><strong>Pick decisions you keep relitigating.</strong> The pricing call you defend every few weeks is worth more than the logo colour.</li>
+<li><strong>Give the real reason, even a small one.</strong> &quot;Free users never upgraded last time&quot; beats &quot;it felt wrong&quot;. If you give no reason, it writes <code>reason not given</code> and never invents one.</li>
+<li><strong>Make the reopen condition testable.</strong> &quot;If a team of 5 asks for it&quot; can be checked. &quot;If things change&quot; cannot.</li>
+<li><strong>Use real dates.</strong> If you only remember the month, it uses the first day and marks it <code>(approx)</code>.</li>
+</ul>
+<p>When it finishes you have one small markdown file per decision and one row per decision in <code>ledger/DECISIONS.md</code>.</p>
+<h2>3. The 5 everyday questions</h2>
+<p>After the seed you mostly talk the way you already do. When you say &quot;let&#39;s go with B&quot; or &quot;drop that&quot;, it confirms in one line and logs it. These five questions get the most out of it.</p>
+<p><strong>1. &quot;Why did we pick this?&quot;</strong>
+Ask it about any choice. It answers with the date and the reason in your own words, and cites the record. If nothing is logged, it says so instead of guessing.</p>
+<p><strong>2. &quot;Did we already try this?&quot;</strong>
+Ask before you spend a week on an idea that feels new. It searches the discarded options and tells you when, why, and the reopen condition.</p>
+<p><strong>3. &quot;What did we discard about pricing?&quot;</strong>
+Swap pricing for any area, like channels, tools or hiring. Ask it before a planning session, so the old reasons are on the table before the new ideas.</p>
+<p><strong>4. &quot;Has the reopen condition been met?&quot;</strong>
+When something changed, ask whether a dropped option has earned a second look. If the condition is met, it proposes a revisit instead of quietly reversing the decision.</p>
+<p><strong>5. &quot;What&#39;s due for a revisit?&quot;</strong>
+Once a week. It lists the decisions whose revisit date has passed. When you change your mind, the old decision stays, marked superseded and linked to the new one, so you can see how your thinking moved.</p>
+<h2>What a record looks like</h2>
+<p>This example comes from the repo. It follows a made up coaching app, so the numbers are invented to show the format.</p>
+<pre><code class="language-markdown"># Charge a flat €29 a month, no free tier
+
+Date: 2026-03-02
+Status: superseded
+Area: pricing
+Revisit: 2026-06-01 or when we pass 50 customers
+
+## Decision
+One plan, €29 a month, cancel any time. No free tier.
+
+## Discarded
+- Per seat pricing: scared off solo buyers in calls.
+  Reopen only if: a team of 5 or more asks for it.
+- Free tier: support load with no revenue, free users never upgraded.
+  Reopen only if: paid signups stall below 5 a month for 2 months.
+
+Superseded by: 2026-04-20-price-39.md
+</code></pre>
+<p>The three example records in the repo follow the same made up app as it sets a price, raises it seven weeks later and pauses Instagram. Read them in order to see how a decision changes without losing its history.</p>
+<h2>Your data stays yours</h2>
+<p>Your ledger is plain markdown in your own folder. There is no account, no server and no database. You can read it, edit it, put it in git or delete it at any time.</p>
+<h2>Get it</h2>
+<ul>
+<li>Free download at <a href="https://ninaneev.github.io/free.html">ninaneev.github.io/free.html</a></li>
+<li>Source and setup files at <a href="https://github.com/ninaneev/decision-ledger">github.com/ninaneev/decision-ledger</a></li>
+</ul>
+<p>If it saves you one repeated argument, a star on GitHub helps other people find it.</p>
+      </div>
+      <div class="post-end">
+        <section class="signup" aria-labelledby="post-letter-title">
+          <h2 id="post-letter-title">Liked this? Get <span data-nl-name>The Letter</span></h2>
+          <p>A weekly newsletter. New posts land there first.</p>
+          <form class="form" data-source="newsletter" data-success="You're in. The next letter lands in your inbox." novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="post-email">Email</label>
+                <input class="input" id="post-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+              <button class="btn primary" type="submit">Subscribe</button>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <noscript><p class="form-note">This form needs JavaScript. Email nina@flowity.ai and I will add you by hand.</p></noscript>
+          </form>
+        </section>
+        <div><a class="btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All posts</a></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <ul class="socials" aria-label="Social profiles">
+      <li><a href="https://www.tiktok.com/@nina.neev" aria-label="TikTok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.2c.5 2.6 2.3 4.3 5 4.5"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/ninaneev" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1.9 2.1 2.6v3.4"/></svg></a></li>
+      <li><a href="https://www.instagram.com/ninaneev" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.01"/></svg></a></li>
+      <li><a href="https://github.com/ninaneev" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li>
+    </ul>
+    <div class="footer-links">
+      <a href="../about.html">About</a>
+      <a href="https://flowity.ai">Flowity</a>
+      <a href="mailto:nina@flowity.ai?subject=%5BSite%20%C2%B7%20Blog%5D%20Hello">nina@flowity.ai</a>
+    </div>
+    <p class="footer-note">© 2026 Nina Niamh</p>
+  </footer>
+</body>
+</html>
